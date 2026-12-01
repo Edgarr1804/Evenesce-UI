@@ -1,4 +1,4 @@
-local Evenesce = loadstring(game:HttpGet("https://raw.githubusercontent.com/USERNAME/REPO/main/EvenesceLib.lua"))()
+local Evenesce = loadstring(game:HttpGet("https://raw.githubusercontent.com/Edgarr1804/Evenesce-UI/main/EvenesceLib.lua"))()
 
 local Window = Evenesce:CreateWindow({
 	Title = "Evenesce",
@@ -9,7 +9,6 @@ local Window = Evenesce:CreateWindow({
 	KeybindList = true,
 })
 
--- 1. Pasang Home Dashboard
 Window:AddHomeTab({
 	Role = "OWNER",
 	Region = "SG",
@@ -18,31 +17,21 @@ Window:AddHomeTab({
 	DiscordTitle = "Join the Evenesce Discord",
 	DiscordInvite = "discord.gg/evenesce",
 	Changelog = {
-		"Converted Evenesce into a standalone personal UI library",
-		"Added smooth CanvasGroup page cross-fades & keybind list",
+		"Evenesce UI Library hosted on GitHub",
+		"Smooth transitions & keybind list ready",
 	},
 })
 
--- 2. Buat Tab & Fitur Game Kamu
-local FarmTab = Window:AddTab("Auto Farm", "⚔", { "Main", "Settings" })
-local LeftSec = FarmTab:AddSection("Combat & Farm", "Left")
-local RightSec = FarmTab:AddSection("Player Modifiers", "Right")
+local MainTab = Window:AddTab("Main", "⚔", { "General", "Settings" })
+local LeftSec = MainTab:AddSection("Automation", "Left")
+local RightSec = MainTab:AddSection("Character", "Right")
 
-local autoAttackToggle = LeftSec:AddCheckbox("Auto Attack", false, false, true, function(state)
-	print("Auto Attack:", state)
+local autoToggle = LeftSec:AddCheckbox("Auto Farm", false, false, true, function(state)
+	print("Auto Farm:", state)
 end)
 
--- Hubungkan Checkbox ke Keybind List (tekan Q untuk toggle)
-local kbAttack = Window:AddKeybind("Auto Attack", Enum.KeyCode.Q, "Toggle", function(state)
-	autoAttackToggle.Set(state, true)
-end)
-
-LeftSec:AddSlider("Attack Range", 5, 100, 25, " studs", function(val)
-	print("Range:", val)
-end)
-
-LeftSec:AddDropdown("Target Priority", { "Nearest", "Lowest HP", "Boss Only" }, 1, function(opt)
-	print("Priority:", opt)
+Window:AddKeybind("Auto Farm", Enum.KeyCode.Q, "Toggle", function(state)
+	autoToggle.Set(state, true)
 end)
 
 RightSec:AddSlider("WalkSpeed", 16, 200, 16, "", function(val)
@@ -52,11 +41,6 @@ RightSec:AddSlider("WalkSpeed", 16, 200, 16, "", function(val)
 	end
 end)
 
-RightSec:AddButton("Send Test Toast", function()
-	Window:Notify("Evenesce", "Script berjalan lancar!", 3.0)
-end)
-
--- 3. Tab Configs bawaan
 local CfgTab = Window:AddTab("Configs", "⚙", { "Interface" })
 local UiSec = CfgTab:AddSection("UI Controls", "Left")
 
